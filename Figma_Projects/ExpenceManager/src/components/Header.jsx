@@ -30,13 +30,8 @@ function Header({user,search,setSearch}){
                 </div>
                 <div className="user-profile">
                     <div className="user-avatar">
-                        {initials}
+                        <img src="./images/profile.png" alt="" />
                     </div>
-                    <div className="user-details">
-                        <h4>{user}</h4>
-                        <p>Students</p>
-                    </div>
-                    <ChevronDown size={16}/>
                 </div>
             </div>
         </header>

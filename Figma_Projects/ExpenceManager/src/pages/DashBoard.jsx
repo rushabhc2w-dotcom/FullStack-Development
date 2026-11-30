@@ -1,4 +1,11 @@
-import { Utensils, Bus, GraduationCap, Clapperboard } from "lucide-react";
+import {
+  Utensils,
+  Bus,
+  GraduationCap,
+  Clapperboard,
+  TrendingUp,
+  ArrowDown,
+} from "lucide-react";
 
 import ExpenseCard from "../components/ExpenceCard";
 import MonthlyChart from "../components/MonthlyChart";
@@ -11,26 +18,39 @@ function Dashboard({ expenses, search, onEdit, onDelete, setActivePage }) {
     {
       title: "Food & Dining",
       icon: Utensils,
-      color: "#ea580c",
-      background: "#fff1e5",
+
+      color: "rgba(234, 88, 12, 1)",
+      background: "rgba(255, 237, 213, 1)",
+      statusText: "+4.5% from last month",
+      statusIcon: TrendingUp,
+      statusColor: "rgba(14, 161, 108, 1)",
     },
     {
       title: "Travel",
       icon: Bus,
-      color: "#2563eb",
-      background: "#dbeafe",
+      color: "rgba(37, 99, 235, 1)",
+      background: "rgba(219, 234, 254, 1)",
+      statusText: "₹150 pending",
+      statusIcon: ArrowDown,
+      statusColor: "rgba(80, 95, 118, 1)",
     },
     {
       title: "Tuition & Fees",
       icon: GraduationCap,
-      color: "#9333ea",
-      background: "#f3e8ff",
+      color: "rgba(147, 51, 234, 1)",
+      background: "rgba(243, 232, 255, 1)",
+      statusText: "8% increase this week",
+      statusIcon: TrendingUp,
+      statusColor: "rgba(186, 26, 26, 1)",
     },
     {
       title: "Entertainment",
       icon: Clapperboard,
-      color: "#db2777",
-      background: "#fce7f3",
+      color: "rgba(219, 39, 119, 1)",
+      background: "rgba(252, 231, 243, 1)",
+      statusText: "8% increase this week",
+      statusIcon: TrendingUp,
+      statusColor: "rgba(186, 26, 26, 1)",
     },
   ];
   const calculateTotal = (category) => {
@@ -55,27 +75,27 @@ function Dashboard({ expenses, search, onEdit, onDelete, setActivePage }) {
   const recentExpenses = filteredExpenses.slice(0, 5);
   return (
     <div className="dashboard-page">
-        <div className="expense-cards">
-            {
-                categories.map((category)=>(
-                    <ExpenseCard
-                    key={category.title}
-                    title={category.title}
-                    amount={calculateTotal(category.title)}
-                    icon={category.icon}
-                    color={category.color}
-                    background={category.background}/>
-                ))
-            }
-        </div>
-        <MonthlyChart expenses={expenses} />
+      <div className="expense-cards">
+        {categories.map((category) => (
+          <ExpenseCard
+            key={category.title}
+            title={category.title}
+            amount={calculateTotal(category.title)}
+            icon={category.icon}
+            color={category.color}
+            background={category.background}
+            statusText={category.statusText}
+            statusIcon={category.statusIcon}
+            statusColor={category.statusColor}
+          />
+        ))}
+      </div>
+      <MonthlyChart expenses={expenses} />
 
       {/* Recent Transactions */}
 
       <section className="recent-transactions">
-
         <div className="transactions-heading">
-
           <h3>Recent Transactions</h3>
 
           <button
@@ -84,7 +104,6 @@ function Dashboard({ expenses, search, onEdit, onDelete, setActivePage }) {
           >
             View All
           </button>
-
         </div>
 
         <TransactionTable
@@ -92,11 +111,9 @@ function Dashboard({ expenses, search, onEdit, onDelete, setActivePage }) {
           onEdit={onEdit}
           onDelete={onDelete}
         />
-
       </section>
-
     </div>
-  )
+  );
 }
 
-export default Dashboard
+export default Dashboard;

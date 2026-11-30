@@ -86,7 +86,7 @@ function TransactionTable({
 
                   <td>
                     {new Date(
-                      expense.date + "T00:00:00"
+                      expense.date.trim() + "T00:00:00"
                     ).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",

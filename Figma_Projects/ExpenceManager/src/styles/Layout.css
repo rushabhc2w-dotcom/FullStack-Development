@@ -1,6 +1,6 @@
 .app-layout{
     display: flex;
-    min-height: 100vh;
+    /* min-height: 100vh; */
     background-color: white;
 }
 
@@ -122,7 +122,7 @@
 
 .header-search {
   width: 100%;
-  max-width: 450px;
+  max-width: 544px;
   height: 40px;
 
   display: flex;
@@ -140,7 +140,9 @@
   border: none;
   outline: none;
   background: transparent;
-  font-size: 13px;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: 'Inter',sans-serif;
 }
 
 .header-actions {
@@ -152,18 +154,20 @@
 .notification-button {
   position: relative;
   border: none;
+  width: 16px;
+  height: 26px;
   background: transparent;
-  color: #64748b;
+  color: rgba(61, 74, 61, 1);
 }
 
 .notification-dot {
   position: absolute;
   top: 0;
   right: 0;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background-color: #dc2626;
+  background-color: rgba(186, 26, 26, 1);
 }
 
 .header-separator {
@@ -178,7 +182,7 @@
   gap: 10px;
 }
 
-.user-avatar {
+.user-avatar img{
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -186,26 +190,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
+  object-fit: contain;
   background-color: #d5eee5;
   color: #0c9e6b;
   font-size: 14px;
   font-weight: 600;
-}
-
-.user-details {
-  white-space: nowrap;
-}
-
-.user-details h4 {
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.user-details p {
-  font-size: 11px;
-  color: #64748b;
-  margin-top: 3px;
 }
 
 @media (max-width: 768px) {

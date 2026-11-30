@@ -1,0 +1,233 @@
+
+.expense-main-page{
+    width: 100%;
+    height: 100%;
+    background-color: rgb(240, 240, 240);
+}
+.add-expense-page{
+    width: 100%;
+    max-width: 650px;
+    margin: 0px auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.add-expense-card{
+    background-color: rgb(240, 240, 240);
+    padding: 32px;
+    box-sizing: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.add-expense-header{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    background-color: rgb(240, 240, 240);
+    border-bottom: 1px solid rgba(224, 224, 224, 1);
+}
+
+.add-expense-holder h2{
+    font-size: 32px;
+    letter-spacing: -0.64px;
+
+    font-weight: 700;
+    color: rgba(19, 27, 46, 1);
+}
+
+.add-expense-header p{
+    font-size: 16px;
+    font-weight: 400;
+    font-family: "Inter",sans-serif;
+    color: rgba(61, 74, 61, 1);
+    margin-top:6px;
+}
+
+.add-expense-form{
+    display: flex;
+    flex-direction: column;
+    border:1px solid rgba(224, 224, 224, 1);
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255,1);
+    gap: 24px;
+    padding:56px 32px 32px 32px;
+
+}
+
+.expense-form-group{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.expense-form-group label{
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(19, 27, 46, 1);
+}
+
+.expense-form-input,
+.expense-form-group select,
+.expense-form-group textarea{
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 16px;
+    background-color: rgba(241, 245, 249, 1);
+    color: rgba(19, 27, 46, 1);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.expense-form-group input,
+.expense-form-group select{
+    height: auto;
+    border: none;
+    border-radius: 16px;
+    padding: 18px 20px;
+    background-color: rgba(241, 245, 249, 1);
+}
+
+.expense-form-group input:focus,
+.expense-form-group select:focus,
+.expense-form-group textarea:focus{
+    border-color: rgb(21, 24, 21);
+}
+
+.expense-form-group input::placeholder,
+.expense-form-group textarea::placeholder{
+    color:rgba(107, 114, 128, 1)
+}
+
+.expense-form-group select{
+    cursor: pointer;
+}
+
+.expense-form-group textarea{
+    resize: vertical;
+    min-height: 100px;
+}
+.amount-input{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.amount-input span{
+    position: absolute;
+    left: 14px;
+    color: rgb(154, 152, 152);
+    font-size: 16px;
+}
+.amount-input input{
+    padding-left: 34px;
+}
+.optional-text{
+    color: gray;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.expense-form-error{
+    background-color: white;
+    color: red;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.expense-form-actions{
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+
+}
+.save-expense-button{
+    flex:1;
+    height: 46px;
+    border: none;
+    border-radius: 16px;
+    padding: 17px 0;
+    background-color: rgba(14, 161, 108, 1);
+    color: rgba(255, 255, 255, 1);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition:background-color 0.2 ease;
+}
+
+.save-expense-button:hover{
+    background-color: rgb(72, 180, 141);
+    color: rgb(244, 242, 242);
+}
+
+.cancel-expense-button{
+    height: 46px;
+    background-color:rgba(255, 255, 255,1);
+    padding: 16px 32px;
+    border: 1px solid rgba(188, 203, 185, 1);
+    border-radius: 8px;
+    color: rgba(61, 74, 61, 1);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+
+}
+
+.cancel-expense-button:hover{
+    background-color: rgb(241, 245, 249);
+}
+
+.expense-pro-tip{
+    max-width: 650px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+    background-color: rgba(208, 225, 251, 0.3);
+    border: 1px solid rgba(208, 225, 251, 1);
+    border-radius: 16px;
+    color: rgba(84, 100, 122, 1);
+}
+
+.expense-pro-tip svg{
+    flex-shrink: 0;
+
+}
+.expense-pro-tip h4{
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.expense-pro-tip p{
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+
+@media (max-width:600px) {
+    .add-expense-page{
+        margin:12px auto;
+    }
+    .add-expense-card{
+        padding: 18px;
+    }
+    .add-expense-header h2{
+        font-size: 19px;
+    }
+    .expense-form-actions{
+        flex-direction: column;
+    }
+    .save-expense-button{
+        flex: auto;
+    }
+    .cancel-expense-button{
+        width: 100%;
+    }
+}
