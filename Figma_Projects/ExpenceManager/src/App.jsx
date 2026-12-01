@@ -6,7 +6,8 @@ import Sidebar from "./components/SideBar";
 import Header from "./components/Header";
 import AddExpense from "./pages/AddExpense";
 import { expenseData } from "./data/expenseData";
-
+import Categories from "./pages/Categories";
+import Settings from "./pages/Settings";
 import "./styles/Layout.css";
 
 function App() {
@@ -86,6 +87,13 @@ function App() {
     setEditingExpense(null);
     setActivePage(page);
   };
+  const handleUpdateProfile = (newName) => {
+    setUser(newName);
+
+    if (localStorage.getItem("expenseUser") !== null) {
+      localStorage.setItem("expenseUser", newName);
+    }
+  };
 
   const renderPage = () => {
     switch (activePage) {
@@ -121,10 +129,10 @@ function App() {
           />
         );
       case "Categories":
-        return <h1>Categories Page</h1>;
+        return <Categories expenses={expenses} />;
 
       case "Settings":
-        return <h1>Settings Page</h1>;
+        return <Settings user={user} onUpdateProfile={handleUpdateProfile} />;
 
       default:
         return <h1>Page Not Found</h1>;
