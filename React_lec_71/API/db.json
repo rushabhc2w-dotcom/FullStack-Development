@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "name": "Rushabh",
+      "age": 23,
+      "email": "rush@gmail.com",
+      "id": "3xrsfLSgSNY"
+    },
+    {
+      "name": "Sam",
+      "age": 34,
+      "email": "sam@gmail.com",
+      "id": "FI5Lb-zS95w"
+    },
+    {
+      "name": "Peter",
+      "age": 23,
+      "email": "pater@gmail.com",
+      "id": "nva6jFZGC74"
+    },
+    {
+      "name": "Bruce",
+      "age": 23,
+      "email": "bruce@gmail.com",
+      "id": "n1ImO_kEQ90"
+    },
+    {
+      "name": "Rohan",
+      "age": 36,
+      "email": "rohan@gmail.com",
+      "id": "_dH8KtQ_xUI"
+    },
+    {
+      "name": "Tony",
+      "age": 27,
+      "email": "tony@gmail.com",
+      "id": "PgSuLPWWCIM"
+    },
+    {
+      "id": "mgqX5mOtdeU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

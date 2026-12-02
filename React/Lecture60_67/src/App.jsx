@@ -1,0 +1,51 @@
+
+import { Route, Routes } from "react-router";
+import Home from "./Home";
+import About from "./About";
+import Login from "./Login";
+import NavBar from "./NavBar";
+import PageNotFound from "./PageNotFound";
+import College from "./College";
+import Student from "./Student";
+import Departments from "./Department";
+import Details from "./Details";
+import UserList from "./UserList";
+import UserDetails from "./UserDetail";
+function App() {
+  return (
+    <>
+      {/* <NavBar /> */}
+
+      <Routes>
+
+        <Route element={<NavBar/>}>
+        <Route path="/" element={<Home />} />
+        {/* <Route path="/users" element={<UserList/>}/> */}
+        <Route path="/users/list?" element={<UserList/>}/>
+
+        {/* <Route path="/users/:id" element={<UserDetails/>}/> */}
+        <Route path="/users/:id/:name?" element={<UserDetails/>}/>
+        
+        <Route path="in">
+        <Route path="/in/user">
+        <Route path="/in/user/about" element={<About />} />
+        <Route path="/in/user/login" element={<Login />} />
+        </Route>
+        </Route>
+        </Route>
+
+
+        <Route path="/college" element={<College/>}>
+        <Route index element={<Student/>}/>
+        <Route path="department" element={<Departments/>}/>
+        <Route path="details" element={<Details/>}/>
+        
+        
+        </Route>
+        <Route path="*" element={<PageNotFound/>}/>
+      </Routes>
+    </>
+  );
+}
+
+export default App
